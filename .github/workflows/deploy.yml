@@ -13,15 +13,15 @@ jobs:
     steps:
       # Checkout repo
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       # Setup Node.js
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: 18
 
-      # Install dependencies (with caching for faster builds)
+      # Install dependencies
       - name: Install dependencies
         run: npm install
 
@@ -33,9 +33,9 @@ jobs:
       - name: Build project
         run: npm run build
 
-      # Upload build artifacts (optional)
+      # Upload build artifacts (✅ now v4)
       - name: Upload production-ready build
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: react-build
           path: build
