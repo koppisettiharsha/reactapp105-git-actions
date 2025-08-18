@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "homepage":"https://github.com/koppisettiharsha/reactapp10-git-actions.git",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
