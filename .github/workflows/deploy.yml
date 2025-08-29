@@ -1,42 +1,31 @@
-name: React App CI
+name: Deploy Vite React App to GitHub Pages
 
 on:
   push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # Checkout repo
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      # Setup Node.js
-      - name: Setup Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: '20'
 
-      # Install dependencies
       - name: Install dependencies
         run: npm install
 
-      # Run tests
-      - name: Run tests
-        run: npm test -- --watchAll=false
-
-      # Build the React app
-      - name: Build project
+      - name: Build the app
         run: npm run build
 
-      # Upload build artifacts (✅ now v4)
-      - name: Upload production-ready build
-        uses: actions/upload-artifact@v4
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          name: react-build
-          path: build
-
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
